@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ผัดแม่งมึง | ร้านผัดกระเพราสุดเผ็ด</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --y: #FFD600;
+      --r: #E8001A;
+      --dk: #0F0700;
+      --wh: #FFFFFF;
+      --cr: #FFFBEC;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Impact, 'Arial Black', Haettenschweiler, 'Franklin Gothic Heavy', sans-serif;
+      background: var(--y);
+      color: var(--dk);
+      overflow-x: hidden;
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      overflow: hidden;
+      white-space: nowrap;
+      background: var(--r);
+      padding: 9px 0;
+      border-bottom: 3px solid var(--dk);
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: tick 28s linear infinite;
+      color: var(--y);
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+    }
+    @keyframes tick {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: var(--dk);
+      padding: 14px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid var(--y);
+    }
+    .logo {
+      font-size: 1.6rem;
+      color: var(--y);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .logo em { color: var(--r); font-style: normal; }
+    .nav-ul { display: flex; list-style: none; gap: 28px; align-items: center; }
+    .nav-ul a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      transition: color .2s;
+    }
+    .nav-ul a:hover { color: var(--y); }
+    .nav-cta {
+      background: var(--r) !important;
+      color: var(--wh) !important;
+      padding: 10px 24px;
+    }
+    .nav-cta:hover { background: #c0001a !important; color: var(--wh) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    /* Yellow base */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--y);
+      z-index: 0;
+    }
+    /* Red diagonal */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--r);
+      clip-path: polygon(56% 0, 100% 0, 100% 100%, 40% 100%);
+      z-index: 0;
+    }
+    /* Diagonal stripe on red half */
+    .hero-stripe {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent 0px, transparent 20px,
+        rgba(0,0,0,0.07) 20px, rgba(0,0,0,0.07) 21px
+      );
+      clip-path: polygon(56% 0, 100% 0, 100% 100%, 40% 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 54px);
+      align-items: center;
+      gap: 40px;
+      padding: 80px 60px 60px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--dk);
+      color: var(--y);
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      margin-bottom: 24px;
+      font-family: Arial, sans-serif;
+      font-weight: 900;
+    }
+    .hero-h1 {
+      font-size: clamp(4rem, 10vw, 8.5rem);
+      line-height: 0.87;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      color: var(--dk);
+    }
+    .hero-h1 .outline-txt {
+      -webkit-text-stroke: 5px var(--dk);
+      color: transparent;
+    }
+    .hero-tagline {
+      font-size: clamp(1rem, 2.2vw, 1.7rem);
+      color: var(--dk);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 24px;
+    }
+    .hero-body {
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--dk);
+      max-width: 380px;
+      margin-bottom: 40px;
+    }
+    .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 16px 38px;
+      font-family: 'Arial Black', Arial, sans-serif;
+      font-weight: 900;
+      cursor: pointer;
+      border: none;
+      transition: all .18s;
+    }
+    .btn-dark { background: var(--dk); color: var(--y); }
+    .btn-dark:hover { background: #2a1500; }
+    .btn-outline { background: transparent; color: var(--dk); box-shadow: inset 0 0 0 4px var(--dk); }
+    .btn-outline:hover { background: var(--dk); color: var(--y); }
+    .btn-r { background: var(--r); color: var(--wh); }
+    .btn-r:hover { background: #c0001a; }
+    .btn-y { background: var(--y); color: var(--dk); }
+    .btn-y:hover { background: #e5c000; }
+    .btn-y-outline { background: transparent; color: var(--y); box-shadow: inset 0 0 0 4px var(--y); }
+    .btn-y-outline:hover { background: var(--y); color: var(--dk); }
+
+    /* Hero image frame */
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .img-frame {
+      position: relative;
+      width: clamp(280px, 32vw, 460px);
+    }
+    .img-frame > img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border: 6px solid var(--wh);
+      box-shadow: 14px 14px 0 var(--dk);
+      display: block;
+    }
+    /* Spinning starburst badge */
+    .spin-badge {
+      position: absolute;
+      top: -44px;
+      right: -44px;
+      width: 110px;
+      height: 110px;
+      background: var(--y);
+      clip-path: polygon(
+        50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,
+        50% 70%,21% 91%,32% 57%,2% 35%,39% 35%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-family: Arial, sans-serif;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--dk);
+      line-height: 1.3;
+      animation: spin 8s linear infinite;
+      z-index: 10;
+      padding: 22px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    /* Flame icons */
+    .flame {
+      position: absolute;
+      font-size: 2.6rem;
+      animation: flicker .55s ease-in-out infinite alternate;
+      user-select: none;
+      pointer-events: none;
+    }
+    .f1 { bottom: 18px; left: -28px; animation-delay: 0s; }
+    .f2 { top: 28px; left: -18px; font-size: 1.9rem; animation-delay: .28s; }
+    .f3 { bottom: 56px; right: -18px; font-size: 2.1rem; animation-delay: .14s; }
+    @keyframes flicker {
+      0%   { transform: scale(1)    rotate(-8deg); opacity: .9; }
+      100% { transform: scale(1.15) rotate(8deg);  opacity: 1; }
+    }
+    /* Price sticker */
+    .price-sticker {
+      position: absolute;
+      bottom: -18px;
+      left: -18px;
+      background: var(--r);
+      color: var(--wh);
+      padding: 14px 20px;
+      transform: rotate(-5deg);
+      box-shadow: 6px 6px 0 var(--dk);
+    }
+    .price-num { font-size: 2rem; color: var(--y); line-height: 1; }
+    .price-lbl {
+      font-size: 9px;
+      letter-spacing: 2px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      opacity: .8;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    /* Hero bottom ticker (dark) */
+    .hero-bticker {
+      position: relative;
+      z-index: 2;
+      background: var(--dk);
+      padding: 10px 0;
+      border-top: 4px solid var(--y);
+    }
+    .hero-bticker .ticker-inner { color: var(--y); font-size: 11px; letter-spacing: 4px; }
+
+    /* ── BRAND STRIP ── */
+    .brand-strip {
+      background: var(--y);
+      padding: 80px 60px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 60px;
+      align-items: center;
+      border-bottom: 5px solid var(--dk);
+      border-top: 5px solid var(--dk);
+    }
+    .brand-h2 {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      text-transform: uppercase;
+      line-height: 0.88;
+      color: var(--dk);
+    }
+    .brand-h2 span {
+      -webkit-text-stroke: 3px var(--dk);
+      color: transparent;
+    }
+    .brand-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .brand-pt { border-left: 5px solid var(--r); padding-left: 18px; }
+    .brand-pt-num { font-size: 3rem; color: var(--r); line-height: 1; }
+    .brand-pt-lbl {
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--dk);
+      line-height: 1.45;
+      margin-top: 5px;
+    }
+
+    /* ── MENU ── */
+    .menu-sec {
+      background: var(--dk);
+      padding: 90px 60px;
+    }
+    .sec-tag {
+      display: inline-block;
+      background: var(--r);
+      color: var(--wh);
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      margin-bottom: 14px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+    }
+    .menu-h2 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: var(--y);
+      text-transform: uppercase;
+      margin-bottom: 56px;
+      line-height: 0.9;
+    }
+    .menu-h2 span { -webkit-text-stroke: 3px var(--y); color: transparent; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .mcard {
+      background: #1C0E04;
+      border: 2px solid rgba(255,214,0,0.12);
+      overflow: hidden;
+      transition: transform .25s, border-color .25s;
+      cursor: default;
+    }
+    .mcard:hover { transform: translateY(-6px) rotate(.7deg); border-color: var(--y); }
+    .mcard-img { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .mcard-body { padding: 22px; }
+    .mcard-en {
+      font-size: 1.25rem;
+      color: var(--y);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .mcard-th {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+      margin: 4px 0 10px;
+    }
+    .heat-row { display: flex; align-items: center; gap: 4px; margin-bottom: 14px; }
+    .pip { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.13); }
+    .pip.on { background: var(--r); }
+    .mcard-hr { border: none; border-top: 1px dashed rgba(255,255,255,0.1); margin: 14px 0; }
+    .mcard-price { font-size: 2.4rem; color: var(--r); line-height: 1; }
+    .mcard-price sub {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+      vertical-align: middle;
+    }
+    .mcard-desc {
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.58);
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+
+    /* ── SPICE ── */
+    .spice-sec {
+      background: var(--r);
+      padding: 90px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .spice-sec::before {
+      content: '🌶️';
+      position: absolute;
+      font-size: 38vw;
+      opacity: 0.055;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+    }
+    .spice-h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      color: var(--y);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .spice-sub {
+      font-family: Arial, sans-serif;
+      color: rgba(255,255,255,0.72);
+      font-size: 1rem;
+      margin-bottom: 56px;
+      position: relative;
+      z-index: 2;
+    }
+    .spice-row {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+    .spice-item { cursor: pointer; text-align: center; transition: transform .2s; }
+    .spice-item:hover { transform: scale(1.18); }
+    .spice-emoji { font-size: 2.8rem; display: block; margin-bottom: 10px; }
+    .spice-name {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--wh);
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+    }
+    .spice-th { font-size: 0.82rem; color: rgba(255,255,255,0.55); font-family: Arial, sans-serif; display: block; margin-top: 5px; }
+
+    /* ── ORDER ── */
+    .order-split { display: grid; grid-template-columns: 1fr 1fr; }
+    .order-panel { padding: 90px 60px; display: flex; flex-direction: column; justify-content: center; }
+    .op-delivery { background: var(--y); }
+    .op-dine     { background: var(--dk); }
+    .order-icon  { font-size: 4rem; margin-bottom: 20px; display: block; }
+    .order-h3 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--dk);
+    }
+    .op-dine .order-h3 { color: var(--y); }
+    .order-sub {
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--dk);
+      margin-bottom: 22px;
+    }
+    .op-dine .order-sub { color: rgba(255,255,255,0.45); }
+    .order-info {
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--dk);
+      margin-bottom: 26px;
+    }
+    .op-dine .order-info { color: rgba(255,255,255,0.72); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .badge {
+      background: var(--dk);
+      color: var(--y);
+      padding: 7px 14px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .op-dine .badge { background: var(--y); color: var(--dk); }
+
+    /* ── LOCATION ── */
+    .loc-sec {
+      background: var(--cr);
+      padding: 90px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      border-top: 5px solid var(--dk);
+      border-bottom: 5px solid var(--dk);
+    }
+    .loc-tag {
+      display: inline-block;
+      background: var(--r);
+      color: var(--wh);
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      margin-bottom: 14px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+    }
+    .loc-h2 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      line-height: 0.9;
+    }
+    .loc-line {
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--dk);
+      margin-bottom: 8px;
+    }
+    .loc-hours {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 7px 22px;
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+    }
+    .loc-day  { font-weight: 700; color: var(--dk); }
+    .loc-time { color: var(--r); font-weight: 900; }
+    .map-box {
+      background: var(--dk);
+      position: relative;
+      overflow: hidden;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 5px solid var(--dk);
+    }
+    .map-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+    }
+    .map-overlay { position: relative; text-align: center; color: var(--wh); }
+    .map-overlay .pin { font-size: 3.5rem; display: block; margin-bottom: 8px; }
+    .map-name { font-size: 1.5rem; color: var(--y); }
+    .map-addr { font-family: Arial, sans-serif; font-size: 0.8rem; opacity: .65; margin-top: 6px; }
+
+    /* ── CTA ── */
+    .cta {
+      background: var(--dk);
+      padding: 110px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent 0px, transparent 40px,
+        rgba(255,214,0,0.025) 40px, rgba(255,214,0,0.025) 41px
+      );
+      pointer-events: none;
+    }
+    .cta-h2 {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(3.5rem, 9vw, 9rem);
+      color: var(--y);
+      text-transform: uppercase;
+      line-height: 0.85;
+      margin-bottom: 24px;
+    }
+    .cta-h2 .cta-outline { -webkit-text-stroke: 4px var(--y); color: transparent; }
+    .cta-phone {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(1.8rem, 4vw, 3.5rem);
+      color: var(--wh);
+      letter-spacing: 8px;
+      margin-bottom: 14px;
+    }
+    .cta-note {
+      position: relative;
+      z-index: 2;
+      font-family: Arial, sans-serif;
+      color: rgba(255,255,255,0.45);
+      font-size: 0.88rem;
+      letter-spacing: 3px;
+      margin-bottom: 46px;
+    }
+    .cta-btns {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #070305;
+      padding: 36px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-top: 4px solid rgba(255,214,0,0.15);
+    }
+    .foot-brand { font-size: 1.4rem; color: var(--y); }
+    .foot-brand small {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.28);
+      margin-top: 4px;
+    }
+    .foot-links { list-style: none; display: flex; gap: 20px; }
+    .foot-links a {
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.38);
+      transition: color .2s;
+      letter-spacing: 1px;
+    }
+    .foot-links a:hover { color: var(--y); }
+    .foot-copy { font-family: Arial, sans-serif; font-size: 0.72rem; color: rgba(255,255,255,0.22); }
+
+    /* ── SCROLL REVEAL ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.in { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 14px 24px; }
+      .nav-ul { display: none; }
+      .hero-inner { grid-template-columns: 1fr; padding: 60px 28px 40px; min-height: auto; }
+      .hero-right { display: none; }
+      .brand-strip { grid-template-columns: 1fr; padding: 60px 28px; gap: 36px; }
+      .brand-points { grid-template-columns: 1fr 1fr; }
+      .menu-sec { padding: 70px 28px; }
+      .spice-sec { padding: 70px 28px; }
+      .order-split { grid-template-columns: 1fr; }
+      .order-panel { padding: 60px 28px; }
+      .loc-sec { grid-template-columns: 1fr; padding: 60px 28px; }
+      .cta { padding: 80px 28px; }
+      footer { padding: 30px 28px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      🌶️ ผัดแม่งมึง &nbsp;·&nbsp; PAD MAENG MUENG &nbsp;·&nbsp; เผ็ดร้อนสุดๆ &nbsp;·&nbsp; THE HOTTEST IN TOWN &nbsp;·&nbsp; กระเพราแท้ &nbsp;·&nbsp; REAL THAI BASIL &nbsp;·&nbsp; ✦ &nbsp;·&nbsp; 🌶️ ผัดแม่งมึง &nbsp;·&nbsp; PAD MAENG MUENG &nbsp;·&nbsp; เผ็ดร้อนสุดๆ &nbsp;·&nbsp; THE HOTTEST IN TOWN &nbsp;·&nbsp; กระเพราแท้ &nbsp;·&nbsp; REAL THAI BASIL &nbsp;·&nbsp; ✦ &nbsp;·&nbsp;
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">ผัดแม่ง<em>มึง</em></div>
+    <ul class="nav-ul">
+      <li><a href="#menu">เมนู</a></li>
+      <li><a href="#order">สั่งอาหาร</a></li>
+      <li><a href="#location">ที่ตั้ง</a></li>
+      <li><a href="#order" class="nav-cta">สั่งเลย!</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-stripe"></div>
+    <div class="hero-inner">
+
+      <div class="hero-left">
+        <div class="hero-eyebrow">🌶️ Street Food · Since 2020 🌶️</div>
+        <h1 class="hero-h1">
+          ผัดแม่ง<br>
+          <span class="outline-txt">มึง!</span>
+        </h1>
+        <div class="hero-tagline">กระเพรา · เผ็ด · ร้อน · มันส์</div>
+        <p class="hero-body">ผัดกระเพราแท้ เผ็ดจัด มันส์เต็ม ทำสดทุกจาน<br>ไม่มีสูตรอั้น ไม่มีเผ็ดปลอม กินแล้วต้องติดใจ</p>
+        <div class="btns">
+          <a href="#menu" class="btn btn-dark">ดูเมนู</a>
+          <a href="#order" class="btn btn-outline">สั่งเดี๋ยวนี้!</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="img-frame">
+          <span class="flame f1">🔥</span>
+          <span class="flame f2">🌶️</span>
+          <span class="flame f3">🔥</span>
+          <img src="https://picsum.photos/seed/thaifood-hero/480/600" alt="ผัดกระเพรา">
+          <div class="spin-badge">เผ็ด<br>สุดๆ<br>🌶️</div>
+          <div class="price-sticker">
+            <div class="price-num">฿60</div>
+            <div class="price-lbl">เริ่มต้นแค่</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Hero bottom ticker -->
+    <div class="hero-bticker">
+      <div class="ticker-inner">
+        ⚡ DELIVERY &nbsp;·&nbsp; DINE-IN &nbsp;·&nbsp; ผัดกระเพรา &nbsp;·&nbsp; ไก่ &nbsp;·&nbsp; หมู &nbsp;·&nbsp; กุ้ง &nbsp;·&nbsp; เนื้อ &nbsp;·&nbsp; ทะเล &nbsp;·&nbsp; ไข่ดาว &nbsp;·&nbsp; ข้าวสวย &nbsp;·&nbsp; เปิดทุกวัน &nbsp;·&nbsp; ✦ &nbsp;·&nbsp; ⚡ DELIVERY &nbsp;·&nbsp; DINE-IN &nbsp;·&nbsp; ผัดกระเพรา &nbsp;·&nbsp; ไก่ &nbsp;·&nbsp; หมู &nbsp;·&nbsp; กุ้ง &nbsp;·&nbsp; เนื้อ &nbsp;·&nbsp; ทะเล &nbsp;·&nbsp; ไข่ดาว &nbsp;·&nbsp; ข้าวสวย &nbsp;·&nbsp; เปิดทุกวัน &nbsp;·&nbsp; ✦ &nbsp;·&nbsp;
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND STATS -->
+  <section class="brand-strip fade-up">
+    <div>
+      <h2 class="brand-h2">ทำไม<br>ต้อง<br><span>แม่งมึง</span></h2>
+    </div>
+    <div class="brand-points">
+      <div class="brand-pt">
+        <div class="brand-pt-num">100%</div>
+        <div class="brand-pt-lbl">กระเพราสดใบใหญ่ หอมเต็มๆ ทุกจาน</div>
+      </div>
+      <div class="brand-pt">
+        <div class="brand-pt-num">5★</div>
+        <div class="brand-pt-lbl">เรตติ้งสูงสุดในย่าน 2 ปีซ้อน</div>
+      </div>
+      <div class="brand-pt">
+        <div class="brand-pt-num">30+</div>
+        <div class="brand-pt-lbl">ออเดอร์ต่อชั่วโมง ขายดีที่สุด</div>
+      </div>
+      <div class="brand-pt">
+        <div class="brand-pt-num">∞</div>
+        <div class="brand-pt-lbl">ปรับระดับเผ็ดได้ตามใจ ไม่จำกัด</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-sec" id="menu">
+    <div class="sec-tag">THE MENU — เมนูประจำร้าน</div>
+    <h2 class="menu-h2 fade-up">เมนูเด็ด<br><span>ต้องลอง</span></h2>
+    <div class="menu-grid">
+
+      <div class="mcard fade-up">
+        <img class="mcard-img" src="https://picsum.photos/seed/krapao-kai/400/185" alt="ผัดกระเพราไก่">
+        <div class="mcard-body">
+          <div class="mcard-en">Pad Krapao Kai</div>
+          <div class="mcard-th">ผัดกระเพราไก่สับ</div>
+          <div class="heat-row">
+            <div class="pip on"></div><div class="pip on"></div><div class="pip on"></div>
+            <div class="pip"></div><div class="pip"></div>
+          </div>
+          <hr class="mcard-hr">
+          <div class="mcard-price">฿60 <sub>/ จาน</sub></div>
+          <p class="mcard-desc">ไก่สับเนื้อนุ่ม กระเพราสดหอม พริกขี้หนูเพียบ ไข่ดาวกรอบกับข้าวสวยร้อนๆ</p>
+        </div>
+      </div>
+
+      <div class="mcard fade-up">
+        <img class="mcard-img" src="https://picsum.photos/seed/krapao-moo/400/185" alt="ผัดกระเพราหมู">
+        <div class="mcard-body">
+          <div class="mcard-en">Pad Krapao Moo</div>
+          <div class="mcard-th">ผัดกระเพราหมูสับ</div>
+          <div class="heat-row">
+            <div class="pip on"></div><div class="pip on"></div><div class="pip on"></div>
+            <div class="pip on"></div><div class="pip"></div>
+          </div>
+          <hr class="mcard-hr">
+          <div class="mcard-price">฿65 <sub>/ จาน</sub></div>
+          <p class="mcard-desc">หมูสับเนื้อแน่น เคล้ากระเพราหอม พริกขี้หนูเยอะ เผ็ดร้อนจี๊ดๆ ถึงใจ</p>
+        </div>
+      </div>
+
+      <div class="mcard fade-up">
+        <img class="mcard-img" src="https://picsum.photos/seed/krapao-goong/400/185" alt="ผัดกระเพรากุ้ง">
+        <div class="mcard-body">
+          <div class="mcard-en">Pad Krapao Goong</div>
+          <div class="mcard-th">ผัดกระเพรากุ้งสด</div>
+          <div class="heat-row">
+            <div class="pip on"></div><div class="pip on"></div><div class="pip on"></div>
+            <div class="pip on"></div><div class="pip on"></div>
+          </div>
+          <hr class="mcard-hr">
+          <div class="mcard-price">฿90 <sub>/ จาน</sub></div>
+          <p class="mcard-desc">กุ้งสดจากตลาด ผัดกระเพราแดง เผ็ดเต็มถาด หยิบขึ้นมาแล้วต้องยิ้ม</p>
+        </div>
+      </div>
+
+      <div class="mcard fade-up">
+        <img class="mcard-img" src="https://picsum.photos/seed/krapao-talay/400/185" alt="ผัดกระเพราทะเล">
+        <div class="mcard-body">
+          <div class="mcard-en">Pad Krapao Talay</div>
+          <div class="mcard-th">ผัดกระเพราทะเลรวม</div>
+          <div class="heat-row">
+            <div class="pip on"></div><div class="pip on"></div><div class="pip on"></div>
+            <div class="pip on"></div><div class="pip on"></div>
+          </div>
+          <hr class="mcard-hr">
+          <div class="mcard-price">฿120 <sub>/ จาน</sub></div>
+          <p class="mcard-desc">รวมทะเลสด กุ้ง หมึก หอย อัดแน่นทุกคำ เผ็ดร้อน ฟินสุดๆ</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SPICE LEVELS -->
+  <section class="spice-sec">
+    <h2 class="spice-h2">เลือกระดับความเผ็ด!</h2>
+    <p class="spice-sub">บอกเราได้เลย — เราปรับให้ตามใจ ไม่มีเผ็ดเกิน</p>
+    <div class="spice-row">
+      <div class="spice-item">
+        <span class="spice-emoji">😊</span>
+        <div class="spice-name">ไม่เผ็ด</div>
+        <span class="spice-th">Not Spicy</span>
+      </div>
+      <div class="spice-item">
+        <span class="spice-emoji">🌶️</span>
+        <div class="spice-name">เผ็ดน้อย</div>
+        <span class="spice-th">Mild</span>
+      </div>
+      <div class="spice-item">
+        <span class="spice-emoji">🌶️🌶️</span>
+        <div class="spice-name">เผ็ดกลาง</div>
+        <span class="spice-th">Medium</span>
+      </div>
+      <div class="spice-item">
+        <span class="spice-emoji">🌶️🌶️🌶️</span>
+        <div class="spice-name">เผ็ดมาก</div>
+        <span class="spice-th">Very Spicy</span>
+      </div>
+      <div class="spice-item" data-death="1">
+        <span class="spice-emoji">🔥💀🔥</span>
+        <div class="spice-name">เผ็ดตาย!</div>
+        <span class="spice-th">DEATH MODE</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="order-split" id="order">
+    <div class="order-panel op-delivery">
+      <span class="order-icon">🛵</span>
+      <h3 class="order-h3">Delivery</h3>
+      <div class="order-sub">ส่งถึงบ้าน</div>
+      <div class="order-info">
+        สั่งผ่านแอพได้เลยทุกแพลตฟอร์ม<br>
+        ระยะส่ง 5 กิโลเมตร<br>
+        เวลา 11:00 – 21:30 น.<br>
+        โทรสั่งตรง ลดพิเศษ 10% ทันที!
+      </div>
+      <div class="badges">
+        <span class="badge">GrabFood</span>
+        <span class="badge">FoodPanda</span>
+        <span class="badge">LINE MAN</span>
+        <span class="badge">Shopee Food</span>
+      </div>
+      <a href="tel:0812345678" class="btn btn-dark">สั่งเดลิเวอรี่ 🛵</a>
+    </div>
+    <div class="order-panel op-dine">
+      <span class="order-icon">🍽️</span>
+      <h3 class="order-h3">Dine-In</h3>
+      <div class="order-sub">นั่งทานในร้าน</div>
+      <div class="order-info">
+        บรรยากาศสตรีทฟู้ดสุดคูล<br>
+        ที่นั่ง 30 ที่นั่ง · ไม่ต้องจองล่วงหน้า<br>
+        เปิดทุกวัน 10:00 – 22:00 น.<br>
+        WiFi ฟรี &amp; มีที่จอดมอเตอร์ไซค์
+      </div>
+      <div class="badges">
+        <span class="badge">Walk-In</span>
+        <span class="badge">Pre-Order</span>
+      </div>
+      <a href="#location" class="btn btn-y">ดูแผนที่ 📍</a>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="loc-sec" id="location">
+    <div>
+      <div class="loc-tag">FIND US · หาเราได้ที่</div>
+      <h2 class="loc-h2">มาหาเรา<br>ได้เลย!</h2>
+      <p class="loc-line">📍 ซอยลาดพร้าว 15 แขวงจอมพล เขตจตุจักร กรุงเทพฯ 10900</p>
+      <p class="loc-line">📞 <strong>081-234-5678</strong></p>
+      <p class="loc-line">📱 LINE OA: @padmaengmueng</p>
+      <p class="loc-line">📘 FB: ผัดแม่งมึงออฟฟิเชียล</p>
+      <div class="loc-hours">
+        <div class="loc-day">จันทร์ – ศุกร์</div>
+        <div class="loc-time">10:00 – 22:00</div>
+        <div class="loc-day">เสาร์ – อาทิตย์</div>
+        <div class="loc-time">09:00 – 23:00</div>
+        <div class="loc-day">วันหยุดนักขัตฤกษ์</div>
+        <div class="loc-time">เปิดปกติ 🎉</div>
+      </div>
+    </div>
+    <div class="map-box">
+      <img src="https://picsum.photos/seed/bangkok-aerial/600/380" alt="แผนที่">
+      <div class="map-overlay">
+        <span class="pin">📍</span>
+        <div class="map-name">ผัดแม่งมึง</div>
+        <div class="map-addr">ลาดพร้าว 15 · จตุจักร · Bangkok</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2 class="cta-h2">หิวแล้ว?<br><span class="cta-outline">สั่งเลย!</span></h2>
+    <div class="cta-phone">☎ 081-234-5678</div>
+    <p class="cta-note">โทรสั่งตรง · ส่งไว · เผ็ดจริง · ถึงใจ</p>
+    <div class="cta-btns">
+      <a href="tel:0812345678" class="btn btn-r">โทรสั่งเลย!</a>
+      <a href="#order" class="btn btn-y-outline">สั่งออนไลน์</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-brand">
+      ผัดแม่งมึง
+      <small>© 2024 ผัดแม่งมึง · All Rights Reserved</small>
+    </div>
+    <ul class="foot-links">
+      <li><a href="#">Facebook</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">TikTok</a></li>
+      <li><a href="#">LINE OA</a></li>
+    </ul>
+    <div class="foot-copy">Made with 🌶️ in Bangkok</div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach((el, i) => {
+      el.style.transitionDelay = (i * 0.08) + 's';
+      obs.observe(el);
+    });
+
+    // Spice item click — pop + death shake
+    const popKF = `@keyframes spice-pop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.45) rotate(-12deg); }
+      70%  { transform: scale(0.92) rotate(6deg); }
+      100% { transform: scale(1); }
+    }`;
+    document.head.insertAdjacentHTML('beforeend', `<style>${popKF}</style>`);
+
+    document.querySelectorAll('.spice-item').forEach(item => {
+      item.addEventListener('click', function () {
+        const em = this.querySelector('.spice-emoji');
+        em.style.animation = 'none';
+        void em.offsetWidth;
+        em.style.animation = 'spice-pop 0.42s ease-out forwards';
+
+        if (this.dataset.death) {
+          let t = 0;
+          const id = setInterval(() => {
+            document.body.style.transform = t % 2 ? 'translateX(7px)' : 'translateX(-7px)';
+            if (++t > 10) { clearInterval(id); document.body.style.transform = ''; }
+          }, 55);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
